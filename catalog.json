@@ -864,6 +864,16 @@
   "image": "skol-beats-green-mix-long-neck-269-ml"
  },
  {
+  "id": "skol-beats-pink-lemonade-lata-269-ml",
+  "name": "Skol Beats Pink Lemonade",
+  "size": "Lata 269 ml",
+  "category": "drinks",
+  "unit_price": 8.0,
+  "image": "skol-beats-pink-lemonade-lata-269-ml",
+  "case_price": 55.0,
+  "case_quantity": 8
+ },
+ {
   "id": "skol-beats-redmix-lata-269-ml",
   "name": "Skol Beats Redmix",
   "size": "Lata 269 ml",
