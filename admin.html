@@ -176,7 +176,7 @@ details summary{cursor:pointer;padding:6px 0}
 
     <!-- CAIXA -->
     <section id="t-caixa">
-      <div class="top"><div><h2>Caixa</h2><p>Tudo que entrou e saiu, por forma de pagamento.</p></div></div>
+      <div class="top"><div><h2>Caixa</h2><p>Todo pedido do site entra aqui sozinho. Você só lança vendas de balcão e saídas.</p></div></div>
       <div id="pendBox" class="hidden">
         <h3 style="margin-top:6px">Pedidos para concluir</h3>
         <div id="pending"></div>
@@ -192,6 +192,7 @@ details summary{cursor:pointer;padding:6px 0}
         <div><span>Saiu</span><b class="minus" id="sOut">R$ 0,00</b></div>
         <div class="saldo"><span>Saldo do período</span><b id="sBal">R$ 0,00</b></div>
       </div>
+      <p class="hint hidden" id="sPrev" style="margin:-4px 0 12px"></p>
       <div class="break">
         <div class="card"><h4>Entradas por pagamento</h4><div id="byPay"></div></div>
         <div class="card"><h4>Entradas por origem</h4><div id="byOrigin"></div></div>
@@ -260,6 +261,9 @@ details summary{cursor:pointer;padding:6px 0}
         </div>
         <label for="sFree">Entrega grátis a partir de (R$) — deixe 0 para desativar</label><input id="sFree" type="number" min="0" step="0.5">
         <label for="sPixName">Nome do recebedor</label><input id="sPixName">
+        <h3>Pedidos</h3>
+        <p class="hint">Todo pedido feito pelo site entra no caixa sozinho, sem você marcar nada. Se um pedido não for adiante, cancele pelo × no Registro do Caixa.</p>
+        <label class="check"><input type="checkbox" id="sSnd" checked> Tocar som quando chegar pedido novo</label>
         <div class="foot"><button class="btn gold" type="submit">Salvar</button></div>
       </form>
     </section>
@@ -380,7 +384,7 @@ const PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w
 const imgOf=p=>`img/${esc(p.image||p.id)}.webp`;
 
 /* ---------- login ---------- */
-function showApp(s){$("login").classList.toggle("hidden",!!s);$("app").classList.toggle("hidden",!s);if(s)loadAll();}
+function showApp(s){$("login").classList.toggle("hidden",!!s);$("app").classList.toggle("hidden",!s);if(s){loadAll();startLive();}else stopLive();}
 db.auth.onAuthStateChange((_e,s)=>showApp(s));
 db.auth.getSession().then(({data})=>showApp(data.session));
 $("loginForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
@@ -390,7 +394,7 @@ $("logout").onclick=()=>db.auth.signOut();
 /* ---------- abas ---------- */
 let curTab="caixa";
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  flushStock();curTab=t.dataset.tab;
+  flushStock();curTab=t.dataset.tab;if(curTab==="caixa")unseen=0;
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
   ["caixa","estoque","promos","produtos","loja"].forEach(k=>$("t-"+k).classList.toggle("hidden",k!==curTab));
   if(curTab==="caixa")loadCash();
@@ -416,6 +420,33 @@ function renderAll(){buildChips();renderDrinks();renderStock();renderPromos();ch
 
 /* ======================= CAIXA ======================= */
 let entries=[],orders=[],period="today",cashType="saida",cashPay="Pix";
+let TRACK=false,unseen=0,knownOrders=null,live=null,pollT=null,actx=null;
+/* pedido conta no caixa: com controle desligado, todo pedido que não foi cancelado; ligado, só os concluídos */
+const counted=o=>TRACK?o.status==="concluído":o.status!=="cancelado";
+const isPending=o=>o.status!=="concluído"&&o.status!=="cancelado";
+const soundOn=()=>{try{return localStorage.getItem("adega_snd")!=="0";}catch(_){return true;}};
+document.addEventListener("click",()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(_){}},{once:true});
+function beep(){
+  if(!soundOn())return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();
+    [0,.28].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=d?1100:880;o.connect(g);g.connect(actx.destination);
+      const t=actx.currentTime+d;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.25);});}catch(_){}
+}
+function notifyNew(fresh){
+  const o=fresh[0];
+  toast(fresh.length>1?`${fresh.length} pedidos novos`:`Novo pedido: ${o.customer_name} · ${money(o.total)}`);
+  beep();try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(_){}
+  if(curTab!=="caixa")unseen+=fresh.length;
+  if(document.hidden)document.title="🔔 Novo pedido | Adega do Iran";
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)document.title="Painel | Adega do Iran";});
+/* tempo real: o Supabase avisa quando entra pedido; a cada 15 s também confere, para funcionar mesmo sem Realtime ativado */
+function startLive(){
+  if(live||pollT)return;
+  try{live=db.channel("orders-live").on("postgres_changes",{event:"*",schema:"public",table:"orders"},()=>loadCash()).subscribe();}catch(_){live=null;}
+  pollT=setInterval(()=>{if(!document.hidden)loadCash();},15000);
+}
+function stopLive(){try{live&&db.removeChannel(live);}catch(_){}live=null;clearInterval(pollT);pollT=null;knownOrders=null;}
 const CATS={saida:["Compra de mercadoria","Entrega / combustível","Energia / internet","Embalagens","Taxas","Retirada","Outras despesas"],entrada:["Venda no balcão","Outra entrada"]};
 const METHODS=["Pix","Dinheiro","Cartão"];
 async function loadCash(){
@@ -423,7 +454,13 @@ async function loadCash(){
     db.from("cash_entries").select("*").order("entry_date",{ascending:false}).order("created_at",{ascending:false}).limit(2000),
     db.from("orders").select("*").order("created_at",{ascending:false}).limit(1000)]);
   if(a.error){$("entries").innerHTML=`<p class="empty">Não foi possível carregar o caixa: ${esc(a.error.message)}</p>`;return;}
-  entries=a.data||[];orders=b.data||[];renderCash();
+  entries=a.data||[];orders=b.data||[];
+  if(!b.error){
+    const ids=new Set(orders.map(o=>o.id));
+    if(knownOrders){const fresh=orders.filter(o=>!knownOrders.has(o.id)&&o.status!=="cancelado");if(fresh.length)notifyNew(fresh);}
+    knownOrders=ids;
+  }
+  renderCash();
 }
 function inPeriod(day){
   if(period==="all")return true;const n=new Date();
@@ -434,7 +471,7 @@ const orderDay=o=>iso(new Date(o.created_at));
 /* forma de pagamento nos lançamentos manuais fica no fim da categoria: "Venda no balcão · Pix" */
 const splitCat=c=>{const [base,m]=String(c||"").split(" · ");return {base,method:METHODS.includes(m)?m:null};};
 function renderCash(){
-  const done=orders.filter(o=>o.status==="concluído"&&inPeriod(orderDay(o)));
+  const done=orders.filter(o=>counted(o)&&inPeriod(orderDay(o)));
   const es=entries.filter(e=>inPeriod(e.entry_date));
   const ins=es.filter(e=>e.entry_type==="entrada"),outs=es.filter(e=>e.entry_type==="saida");
   const sum=l=>l.reduce((s,e)=>s+Number(e.amount||e.total||0),0);
@@ -453,9 +490,14 @@ function renderCash(){
     return Object.entries(o).filter(([k,v])=>v[1]||!["Outros","Outras"].includes(k)).map(([k,v])=>`<div class="bar"><span>${k}</span><div class="t"><i style="width:${v[0]/max*100}%"></i></div><b>${money(v[0])} <small>${v[1]}×</small></b></div>`).join("");};
   $("byPay").innerHTML=bars(pay);$("byOrigin").innerHTML=bars(org);
   /* pedidos pendentes */
-  const pend=orders.filter(o=>o.status!=="concluído"&&o.status!=="cancelado");
+  const pend=TRACK?orders.filter(isPending):[];
   $("pendBox").classList.toggle("hidden",!pend.length);
-  const bd=$("pendBadge");bd.textContent=pend.length;bd.classList.toggle("hidden",!pend.length);
+  const nb=TRACK?pend.length:unseen;
+  const bd=$("pendBadge");bd.textContent=nb;bd.classList.toggle("hidden",!nb);
+  /* com controle ligado, mostra quanto ainda está em andamento */
+  const prev=TRACK?orders.filter(o=>isPending(o)&&inPeriod(orderDay(o))):[];
+  const pv=$("sPrev");pv.classList.toggle("hidden",!prev.length);
+  if(prev.length)pv.textContent=`Em andamento (ainda fora do caixa): ${money(prev.reduce((s,o)=>s+Number(o.total||0),0))} em ${prev.length} pedido${prev.length>1?"s":""}.`;
   $("pending").innerHTML=pend.map(o=>`<div class="order"><div class="h"><div><b>${esc(o.customer_name)}</b><small>${new Date(o.created_at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small></div><div class="v" style="font:800 26px var(--head);color:var(--gold)">${money(o.total)}</div></div>
     <div class="items">${(o.items||[]).map(i=>esc(i.quantity)+"× "+esc(i.name)).join("<br>")}</div>
     <div><span class="tag blue">${esc(o.payment_method)}</span><span class="tag">${esc(o.delivery_method)}</span>${o.change_for?`<span class="tag">troco p/ ${esc(o.change_for)}</span>`:""}</div>
@@ -464,10 +506,10 @@ function renderCash(){
     <div class="go"><button class="btn out" data-cancel="${esc(o.id)}">Cancelar</button><button class="btn in" data-done="${esc(o.id)}">Concluir venda</button></div></div>`).join("");
   /* registro unificado */
   const log=[
-    ...done.map(o=>({day:orderDay(o),ts:o.created_at,kind:"in",title:"Pedido · "+o.customer_name,sub:(o.items||[]).map(i=>i.quantity+"× "+i.name).join(", "),tags:[o.payment_method,o.delivery_method],amount:Number(o.total||0)})),
+    ...done.map(o=>({day:orderDay(o),ts:o.created_at,kind:"in",title:"Pedido · "+o.customer_name,sub:(o.items||[]).map(i=>i.quantity+"× "+i.name).join(", "),tags:[o.payment_method,o.delivery_method],amount:Number(o.total||0),cancel:TRACK?null:o.id})),
     ...es.map(e=>{const c=splitCat(e.category);return {day:e.entry_date,ts:e.created_at||e.entry_date,kind:e.entry_type==="entrada"?"in":"out",title:c.base,sub:e.description,tags:c.method?[c.method]:[],amount:Number(e.amount),del:e.id};})
   ].sort((a,b)=>b.day.localeCompare(a.day)||String(b.ts).localeCompare(String(a.ts)));
-  $("entries").innerHTML=log.map(l=>`<div class="row"><div style="min-width:0"><b>${esc(l.title)}</b>${l.tags.map(t=>`<span class="tag ${l.kind==="in"?"blue":""}">${esc(t)}</span>`).join("")}<small>${fmtDay(l.day)} · ${esc(l.sub)}</small></div><div style="display:flex;align-items:center"><span class="v ${l.kind==="in"?"plus":"minus"}">${l.kind==="in"?"+":"−"} ${money(l.amount)}</span>${l.del?`<button class="xs" data-delcash="${esc(l.del)}" aria-label="Excluir lançamento">&times;</button>`:'<span style="width:36px"></span>'}</div></div>`).join("")||`<p class="empty">Nenhum registro neste período.</p>`;
+  $("entries").innerHTML=log.map(l=>`<div class="row"><div style="min-width:0"><b>${esc(l.title)}</b>${l.tags.map(t=>`<span class="tag ${l.kind==="in"?"blue":""}">${esc(t)}</span>`).join("")}<small>${fmtDay(l.day)} · ${esc(l.sub)}</small></div><div style="display:flex;align-items:center"><span class="v ${l.kind==="in"?"plus":"minus"}">${l.kind==="in"?"+":"−"} ${money(l.amount)}</span>${l.del?`<button class="xs" data-delcash="${esc(l.del)}" aria-label="Excluir lançamento">&times;</button>`:l.cancel?`<button class="xs" data-cancelorder="${esc(l.cancel)}" aria-label="Cancelar pedido" title="Cancelar pedido">&times;</button>`:'<span style="width:36px"></span>'}</div></div>`).join("")||`<p class="empty">Nenhum registro neste período.</p>`;
 }
 $("periods").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;period=b.dataset.p;pressed($("periods"),b);renderCash();};
 async function setStatus(id,status,okMsg,btn){
@@ -481,7 +523,10 @@ $("pending").onclick=e=>{
   const d=e.target.closest("[data-done]"),c=e.target.closest("[data-cancel]");
   if(d)setStatus(d.dataset.done,"concluído","Venda concluída e somada ao caixa.",d);
   if(c&&confirm("Cancelar este pedido?"))setStatus(c.dataset.cancel,"cancelado","Pedido cancelado.",c);};
-$("entries").onclick=async e=>{const b=e.target.closest("[data-delcash]");if(!b||!confirm("Excluir este lançamento?"))return;
+$("entries").onclick=async e=>{
+  const co=e.target.closest("[data-cancelorder]");
+  if(co){if(confirm("Cancelar este pedido? Ele sai do caixa e o estoque é devolvido."))setStatus(co.dataset.cancelorder,"cancelado","Pedido cancelado.",co);return;}
+  const b=e.target.closest("[data-delcash]");if(!b||!confirm("Excluir este lançamento?"))return;
   const {error}=await db.from("cash_entries").delete().eq("id",b.dataset.delcash);if(error)return toast("Erro ao excluir: "+error.message,1);await loadCash();};
 const dc=$("dCash");
 document.querySelectorAll("[data-cash]").forEach(b=>b.onclick=()=>{cashType=b.dataset.cash;
@@ -759,11 +804,13 @@ $("updBtn").onclick=async()=>{
 async function loadSettings(){
   const {data}=await db.from("store_settings").select("key,value");const v={};(data||[]).forEach(x=>v[x.key]=x.value);
   try{extrasMap=JSON.parse(v.extras||"{}")||{};}catch(_){extrasMap={};}
+  $("sSnd").checked=soundOn();renderCash();
   $("sWa").value=v.whatsapp||"";$("sPix").value=v.pixKey||"";$("sPixType").value=v.pixType||"";$("sPixName").value=v.pixName||"";$("sFee").value=v.deliveryFee??"";$("sFree").value=v.freeDeliveryFrom??"";
   updateImport();
 }
 $("setForm").onsubmit=async e=>{e.preventDefault();
   const vals={whatsapp:$("sWa").value.replace(/\D/g,""),pixKey:$("sPix").value.trim(),pixType:$("sPixType").value.trim(),pixName:$("sPixName").value.trim()};
+  try{localStorage.setItem("adega_snd",$("sSnd").checked?"1":"0");}catch(_){}
   if($("sFee").value!=="")vals.deliveryFee=String(Number($("sFee").value));
   if($("sFree").value!=="")vals.freeDeliveryFrom=String(Number($("sFree").value));
   for(const [key,value] of Object.entries(vals)){const {error}=await db.from("store_settings").upsert({key,value},{onConflict:"key"});if(error)return toast("Erro ao salvar: "+error.message,1);}

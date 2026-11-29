@@ -39,18 +39,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Adega do Iran">
-<link rel="canonical" href="https://SEU-DOMINIO.com.br/">
+<link rel="canonical" href="https://adegadoiran.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Adega do Iran">
 <meta property="og:title" content="Adega do Iran | Bebidas geladas com entrega">
 <meta property="og:description" content="Escolha as bebidas, finalize no WhatsApp e pague por Pix, dinheiro ou cartão. Caixa fechada sai mais barato.">
-<meta property="og:url" content="https://SEU-DOMINIO.com.br/">
-<meta property="og:image" content="https://SEU-DOMINIO.com.br/img/logo.webp">
+<meta property="og:url" content="https://adegadoiran.pages.dev/">
+<meta property="og:image" content="https://adegadoiran.pages.dev/img/logo.webp">
 <meta property="og:image:alt" content="Logo da Adega do Iran">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LiquorStore","name":"Adega do Iran","description":"Adega com entrega e retirada: cervejas, destilados, energéticos, refrigerantes e mais.","url":"https://SEU-DOMINIO.com.br/","image":"https://SEU-DOMINIO.com.br/img/logo.webp","logo":"https://SEU-DOMINIO.com.br/img/logo.webp","telephone":"+559391773665","priceRange":"R$","paymentAccepted":"Pix, Dinheiro, Cartão","address":{"@type":"PostalAddress","addressLocality":"Oriximiná","addressRegion":"PA","addressCountry":"BR"},"areaServed":{"@type":"City","name":"Oriximiná"}}
+{"@context":"https://schema.org","@type":"LiquorStore","name":"Adega do Iran","description":"Adega com entrega e retirada: cervejas, destilados, energéticos, refrigerantes e mais.","url":"https://adegadoiran.pages.dev/","image":"https://adegadoiran.pages.dev/img/logo.webp","logo":"https://adegadoiran.pages.dev/img/logo.webp","telephone":"+559391773665","priceRange":"R$","paymentAccepted":"Pix, Dinheiro, Cartão","address":{"@type":"PostalAddress","addressLocality":"Oriximiná","addressRegion":"PA","addressCountry":"BR"},"areaServed":{"@type":"City","name":"Oriximiná"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh,64px) + 70px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--cream);font:16px/1.5 var(--body);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip;background:var(--bg);color:var(--cream);font:16px/1.5 var(--body);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -86,29 +86,32 @@ header .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .cartbtn b{background:var(--gold);color:#1a1108;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;background:
-  radial-gradient(700px 320px at 85% 0%,rgba(240,183,58,.20),transparent 70%),
-  radial-gradient(500px 260px at 0% 100%,rgba(232,134,12,.10),transparent 70%)}
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(720px 380px at 88% 0%,rgba(240,183,58,.30),transparent 70%),
+  radial-gradient(520px 300px at 0% 100%,rgba(232,134,12,.16),transparent 70%),#16120e}
 .hero .wrap{display:grid;gap:18px;align-items:center;grid-template-columns:1fr;padding-top:30px;padding-bottom:26px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold-t);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
-.hero h1{font:800 clamp(42px,9vw,76px)/.93 var(--head);margin-top:10px;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--gold-t)}
-.hero p{color:var(--mute);max-width:46ch;margin-top:14px;font-size:18px}
+.hero h1{font:800 clamp(42px,9vw,76px)/.93 var(--head);margin-top:10px;text-wrap:balance;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#d6cdbd;max-width:46ch;margin-top:14px;font-size:18px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:0;padding:13px 22px;font-weight:600;text-decoration:none;font-size:17px}
 .btn.gold{background:var(--gold);color:#1a1108}
 .btn.line{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
 .btn.wa{background:var(--ok);color:#fff}
-.hero .logo{width:min(280px,58vw);margin:0 auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.12))}
+.hero .logo{width:min(300px,58vw);margin:0 auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.hero .btn.line{border-color:rgba(255,255,255,.55);color:#fff}
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.trust div{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;font-size:14px;color:var(--mute);line-height:1.3}
-.trust b{display:block;font:700 18px var(--head);color:var(--ink);letter-spacing:.03em}
+.trust div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.06);font-size:14px;color:#cfc6b6;line-height:1.3}
+.trust b{display:block;font:700 18px var(--head);color:#fff;letter-spacing:.03em}
+.trust svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3}
 
 /* ---------- categorias ---------- */
 .tabs{position:sticky;top:var(--hh,64px);z-index:25;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:11px;padding-bottom:11px;scrollbar-width:none}
-.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs .wrap{padding-top:11px;padding-bottom:11px}
+.tablist{display:flex;flex-wrap:wrap;gap:8px}
+.cattoggle{display:none}
 .tab{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;white-space:nowrap;font-weight:500;font-size:16px;flex:none}
 .tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tab small{opacity:.6;font-size:12px;margin-left:4px}
@@ -163,7 +166,7 @@ section.cat.ofertas h2{color:#c4301f}
 .nores{padding:50px 0;color:var(--mute);text-align:center}
 
 /* ---------- como pedir ---------- */
-.how{padding:44px 0 20px}
+.how{padding-top:44px;padding-bottom:20px}
 .how h2{font:800 clamp(28px,8vw,36px) var(--head);margin-bottom:14px}
 .how ol{list-style:none;padding:0;display:grid;gap:10px;counter-reset:s}
 .how li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 58px;position:relative}
@@ -235,11 +238,19 @@ input.bad{border-color:#ff6b5e}
   .hero p{font-size:15px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .cta{margin-top:14px;gap:8px}
   .cta .btn{padding:10px 18px;font-size:16px}
-  .trust{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
-  .trust::-webkit-scrollbar{display:none}
-  .trust div{flex:none;padding:7px 12px;border-radius:999px}
-  .trust b{font-size:15px;white-space:nowrap}
+  .trust{grid-template-columns:1fr 1fr;gap:8px}
+  .trust div{padding:9px 10px;column-gap:9px;border-radius:12px}
+  .trust b{font-size:15px;line-height:1.1}
+  .trust svg{width:20px;height:20px}
   .trust span{display:none}
+  .trust svg{grid-row:1}
+  /* categorias: um botão que abre a lista em 2 colunas, sem rolagem para o lado */
+  .cattoggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:46px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:600;font-size:16px}
+  .cattoggle b{font:800 20px var(--head);letter-spacing:.02em}
+  .cattoggle span{opacity:.85;font-size:14px}
+  .tablist{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(22,18,14,.18);padding:12px;max-height:62vh;overflow-y:auto;grid-template-columns:1fr 1fr;gap:8px}
+  .tablist.open{display:grid}
+  .tablist .tab{white-space:normal;text-align:left;border-radius:12px;min-height:46px}
 }
 @media(max-width:640px){
   header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:8px}
@@ -256,12 +267,7 @@ input.bad{border-color:#ff6b5e}
   .wrap{padding:0 12px}
   .grid{gap:10px}
   .info{padding:10px;gap:8px}
-  .row{flex-direction:column;align-items:stretch;gap:6px}
-  .row .add{width:100%}
-  .row .step{width:100%;justify-content:space-between}
-  .row .step button{flex:none}
   .cartbtn{padding:9px 13px}
-  .trust div{padding:8px 12px}
 }
 @media(max-width:359px){
   header .wrap{gap:6px}
@@ -271,6 +277,47 @@ input.bad{border-color:#ff6b5e}
   .tab{padding:7px 13px;font-size:15px}
   .cartbar{font-size:15px;padding:12px 14px}
   .drawer{width:100%}
+}
+/* ---------- refinamentos ---------- */
+header{box-shadow:0 1px 0 var(--line),0 8px 20px rgba(22,18,14,.05)}
+section.cat{padding:34px 0 6px}
+.sechead{border-left:4px solid var(--gold);padding-left:12px;align-items:center;flex-wrap:wrap;gap:2px 12px}
+.card{border-radius:18px}
+.price{letter-spacing:.01em}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}.add:hover{background:var(--gold);color:#1a1108}}
+.sobre{padding-top:36px;padding-bottom:8px}
+.sobre h2{font:800 clamp(28px,8vw,36px) var(--head);margin-bottom:14px}
+.sgrid{display:grid;gap:12px;grid-template-columns:1fr}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.scard svg{width:26px;height:26px;stroke:var(--gold-t);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scard h3{font:800 22px var(--head);letter-spacing:.02em}
+.scard p{color:var(--mute);font-size:15px;line-height:1.45}
+.scard p b{color:var(--ink);font-weight:600}
+.scard .btn{margin-top:auto;align-self:flex-start}
+footer .fb{display:block;font:800 22px var(--head);color:#fff;letter-spacing:.03em}
+footer .f18{max-width:52ch;line-height:1.45}
+@media(min-width:700px){
+  .sgrid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .tabs{position:static;border-bottom:0}
+  .tabs .wrap{padding-top:20px;padding-bottom:2px}
+  .tab{min-height:38px;padding:6px 14px;font-size:15px}
+  .wrap{max-width:1240px}
+}
+@media(max-width:559px){
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{flex-direction:row;border-radius:16px}
+  .photo{flex:none;width:112px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;padding:8px}
+  .photo img{height:auto;max-height:150px;width:100%}
+  .flag{top:6px;left:6px;padding:2px 7px}
+  .info{padding:10px 12px;gap:6px}
+  .info h3{min-height:0;font-size:19px;-webkit-line-clamp:2}
+  .prices{gap:6px}
+  .row{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:8px}
+  .row+.row{padding-top:6px}
+  .row .add{width:auto;min-width:98px;padding:8px 12px}
+  .row .step{width:auto}
+  .save{font-size:12px}
+  .scard{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -316,15 +363,18 @@ input.bad{border-color:#ff6b5e}
     </div>
     <img class="logo" src="img/logo.webp" alt="Logo da Adega do Iran" width="280" height="280">
     <div class="trust">
-      <div><b>Pix, dinheiro ou cartão</b><span>Pague do jeito que preferir</span></div>
-      <div><b>Pedido no WhatsApp</b><span>Direto com a adega</span></div>
-      <div><b>Caixa fechada</b><span>Preço menor por unidade</span></div>
-      <div><b>Entrega ou retirada</b><span id="trustDeliv">Você escolhe</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><b>Pix, dinheiro ou cartão</b><span>Pague do jeito que preferir</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/></svg><b>Pedido no WhatsApp</b><span>Direto com a adega</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><b>Caixa fechada</b><span>Preço menor por unidade</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5l3 3.5V16H13"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><b>Entrega ou retirada</b><span id="trustDeliv">Você escolhe</span></div>
     </div>
   </div>
 </div>
 
-<nav class="tabs" aria-label="Categorias"><div class="wrap" id="tabs"></div></nav>
+<nav class="tabs" aria-label="Categorias"><div class="wrap">
+  <button class="cattoggle" id="catToggle" type="button" aria-expanded="false" aria-controls="tabs"><b id="catCur">Tudo</b><span>Categorias ▾</span></button>
+  <div class="tablist" id="tabs"></div>
+</div></nav>
 
 <div class="wrap" id="catalog" aria-busy="true"><div class="skhead sk"></div><div class="grid" aria-hidden="true"><div class="skcard"><div class="skph sk"></div><div class="skb"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div><div class="skcard"><div class="skph sk"></div><div class="skb"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div><div class="skcard"><div class="skph sk"></div><div class="skb"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div><div class="skcard"><div class="skph sk"></div><div class="skb"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div></div></div>
 
@@ -336,9 +386,23 @@ input.bad{border-color:#ff6b5e}
     <li>Toque em enviar. O pedido chega pronto no WhatsApp da adega.</li>
   </ol>
 </div>
+
+<section class="wrap sobre" id="info">
+  <h2>Informações</h2>
+  <div class="sgrid">
+    <div class="scard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Horário</h3>
+      <p><b>Dom a qui:</b> entrega das 9h às 21h30, retirada das 9h às 22h.</p>
+      <p><b>Sex e sáb:</b> entrega das 9h às 22h40, retirada das 9h à 1h.</p></div>
+    <div class="scard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Onde atendemos</h3>
+      <p>Oriximiná, PA. Entrega na sua casa ou retirada na loja, sem pedido mínimo na retirada.</p></div>
+    <div class="scard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/></svg><h3>Fale com a gente</h3>
+      <p>Tire dúvidas, confirme o pedido ou peça uma bebida que não está na lista.</p>
+      <a class="btn wa" id="waInfo" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap"><span>Adega do Iran · Bebida alcoólica é proibida para menores de 18 anos. Beba com moderação.</span><a href="admin.html" style="color:#d2c4ab">Área da loja</a></div></footer>
+<footer><div class="wrap"><div><span class="fb">Adega do Iran</span><span>Oriximiná, PA</span></div><span class="f18">Venda de bebida alcoólica proibida para menores de 18 anos. Beba com moderação.</span><a href="admin.html" style="color:#d2c4ab">Área da loja</a></div></footer>
 
 <a class="wafab" id="waFab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-3.7-.9-3.1-1.3-5-4.4-5.2-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
@@ -581,7 +645,7 @@ async function loadStoreData(){
   }
   PRODUCTS=(rows||[]).filter(r=>Number(r.unit_price)>0).map(fromRow);
   $("#pixKey").textContent=CONFIG.pixKey; $("#pixType").textContent=CONFIG.pixType; $("#pixName").textContent=CONFIG.pixName;
-  $("#waFab").href=waLink("Olá! Vim pelo site da Adega do Iran.");
+  $("#waFab").href=waLink("Olá! Vim pelo site da Adega do Iran.");$("#waInfo").href=$("#waFab").href;
   if(freeFrom()>0) $("#trustDeliv").textContent=(minDeliv()>0?`Entrega a partir de ${brl(minDeliv())} · `:"")+`grátis a partir de ${brl(freeFrom())}`;
   restoreCart(); buildTabs(); catalog(); refresh();
 }
@@ -589,11 +653,14 @@ async function loadStoreData(){
 /* ---------- vitrine ---------- */
 const catKeys=()=>{const present=[...new Set(PRODUCTS.map(p=>p.cat))];
   const known=Object.keys(CATS).filter(k=>present.includes(k)); return known.concat(present.filter(k=>!(k in CATS)));};
+const curLabel=()=>filter==="all"?"Tudo":filter==="ofertas"?"Ofertas":catName(filter);
+function toggleCats(o){const l=$("#tabs"),open=o==null?!l.classList.contains("open"):o;l.classList.toggle("open",open);$("#catToggle").setAttribute("aria-expanded",open);}
 function buildTabs(){
   const hasPromo=PRODUCTS.some(p=>p.promoPercent>0);
   const cnt=k=>PRODUCTS.filter(p=>p.cat===k).length;
   const items=[["all","Tudo"]].concat(hasPromo?[["ofertas","Ofertas"]]:[]).concat(catKeys().map(k=>[k,catName(k),cnt(k)]));
   $("#tabs").innerHTML=items.map(([k,l,c])=>`<button class="tab ${k==="ofertas"?"hot":""}" data-f="${esc(k)}" aria-pressed="${k===filter}">${esc(l)}${c?`<small>${c}</small>`:""}</button>`).join("");
+  $("#catCur").textContent=curLabel();
 }
 function matches(p){ return !query||(p.name+" "+p.size+" "+catName(p.cat)).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(query); }
 function section(key,title,sub,list,extra=""){
@@ -778,9 +845,13 @@ $("#tabs").addEventListener("click",e=>{
   const t=e.target.closest(".tab");if(!t)return;
   filter=t.dataset.f;
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));
+  $("#catCur").textContent=curLabel();toggleCats(false);
   catalog();
   if(filter!=="all")window.scrollTo({top:$("#catalog").offsetTop-120,behavior:"smooth"});
 });
+$("#catToggle").onclick=()=>toggleCats();
+document.addEventListener("click",e=>{if(!e.target.closest(".tabs"))toggleCats(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleCats(false);});
 let st;$("#busca").addEventListener("input",e=>{clearTimeout(st);st=setTimeout(()=>{
   query=e.target.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");catalog();},150);});
 
