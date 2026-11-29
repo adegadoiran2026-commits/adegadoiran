@@ -441,6 +441,19 @@ function notifyNew(fresh){
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)document.title="Painel | Adega do Iran";});
 /* tempo real: o Supabase avisa quando entra pedido; a cada 15 s também confere, para funcionar mesmo sem Realtime ativado */
+/* guarda no banco os produtos mais pedidos (últimos 60 dias) para o site mostrar a faixa "Mais pedidos" */
+let lastTop=null;
+function updateTop(){
+  try{
+    const since=Date.now()-60*864e5,tot={};
+    orders.forEach(o=>{if(o.status==="cancelado"||new Date(o.created_at).getTime()<since)return;
+      (o.items||[]).forEach(i=>{if(i.product_id)tot[i.product_id]=(tot[i.product_id]||0)+Number(i.quantity||0);});});
+    const top=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+    const v=JSON.stringify(top);
+    if(!top.length||v===lastTop)return;lastTop=v;
+    db.from("store_settings").upsert({key:"topProducts",value:v},{onConflict:"key"}).then(()=>{},()=>{});
+  }catch(_){}
+}
 function startLive(){
   if(live||pollT)return;
   try{live=db.channel("orders-live").on("postgres_changes",{event:"*",schema:"public",table:"orders"},()=>loadCash()).subscribe();}catch(_){live=null;}
@@ -459,6 +472,7 @@ async function loadCash(){
     const ids=new Set(orders.map(o=>o.id));
     if(knownOrders){const fresh=orders.filter(o=>!knownOrders.has(o.id)&&o.status!=="cancelado");if(fresh.length)notifyNew(fresh);}
     knownOrders=ids;
+    updateTop();
   }
   renderCash();
 }
