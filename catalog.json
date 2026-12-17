@@ -422,6 +422,16 @@
   "case_quantity": 12
  },
  {
+  "id": "spaten-lata-269-ml",
+  "name": "Spaten",
+  "size": "Lata 269 ml",
+  "category": "cervejas",
+  "unit_price": 5.5,
+  "image": "spaten-lata-269-ml",
+  "case_price": 35.0,
+  "case_quantity": 8
+ },
+ {
   "id": "stella-long-neck-330-ml",
   "name": "Stella",
   "size": "Long neck 330 ml",
@@ -648,6 +658,14 @@
   "image": "whisky-ballantines-750-ml"
  },
  {
+  "id": "whisky-black-label-1-l",
+  "name": "Whisky Black Label",
+  "size": "1 l",
+  "category": "destilados",
+  "unit_price": 229.9,
+  "image": "whisky-black-label-1-l"
+ },
+ {
   "id": "whisky-black-stone-1-l",
   "name": "Whisky Black Stone",
   "size": "1 l",
@@ -678,6 +696,54 @@
   "category": "destilados",
   "unit_price": null,
   "image": "whisky-chivas-12a-1-l"
+ },
+ {
+  "id": "whisky-gold-label-750-ml",
+  "name": "Whisky Gold Label",
+  "size": "750 ml",
+  "category": "destilados",
+  "unit_price": 334.9,
+  "image": "whisky-gold-label-750-ml"
+ },
+ {
+  "id": "whisky-jack-daniels-fire-700-ml",
+  "name": "Whisky Jack Daniels Fire",
+  "size": "700 ml",
+  "category": "destilados",
+  "unit_price": 139.9,
+  "image": "whisky-jack-daniels-fire-700-ml"
+ },
+ {
+  "id": "whisky-jack-daniels-honey-700-ml",
+  "name": "Whisky Jack Daniels Honey",
+  "size": "700 ml",
+  "category": "destilados",
+  "unit_price": 139.9,
+  "image": "whisky-jack-daniels-honey-700-ml"
+ },
+ {
+  "id": "whisky-jack-daniels-tradicional-700-ml",
+  "name": "Whisky Jack Daniels Tradicional",
+  "size": "700 ml",
+  "category": "destilados",
+  "unit_price": 139.9,
+  "image": "whisky-jack-daniels-tradicional-700-ml"
+ },
+ {
+  "id": "whisky-jack-james-green-apple-900-ml",
+  "name": "Whisky Jack James Green Apple",
+  "size": "900 ml",
+  "category": "destilados",
+  "unit_price": 26.5,
+  "image": "whisky-jack-james-green-apple-900-ml"
+ },
+ {
+  "id": "whisky-jack-james-tradicional-900-ml",
+  "name": "Whisky Jack James Tradicional",
+  "size": "900 ml",
+  "category": "destilados",
+  "unit_price": 26.6,
+  "image": "whisky-jack-james-tradicional-900-ml"
  },
  {
   "id": "whisky-oldparr-12anos-1",
@@ -846,6 +912,16 @@
   "category": "drinks",
   "unit_price": 19.9,
   "image": "mansao-marom-whisky-combo-job"
+ },
+ {
+  "id": "skol-beats-gt-lata-269-ml",
+  "name": "Skol Beats GT",
+  "size": "Lata 269 ml",
+  "category": "drinks",
+  "unit_price": 8.0,
+  "image": "skol-beats-gt-lata-269-ml",
+  "case_price": 55.0,
+  "case_quantity": 8
  },
  {
   "id": "skol-beats-gt-long-neck-269-ml",
@@ -1090,6 +1166,14 @@
   "image": "powerade-mix-frutas-500-ml"
  },
  {
+  "id": "agua-tonica-antartica-lata-350-ml",
+  "name": "Água Tônica Antártica",
+  "size": "Lata 350 ml",
+  "category": "refrigerantes",
+  "unit_price": 5.0,
+  "image": "agua-tonica-antartica-lata-350-ml"
+ },
+ {
   "id": "bare-1-l",
   "name": "Bare",
   "size": "1 l",
@@ -1250,6 +1334,14 @@
   "image": "guarana-antarctica-zero-2-l"
  },
  {
+  "id": "h2oh-limoneto-500-ml",
+  "name": "H2oh Limoneto",
+  "size": "500 ml",
+  "category": "refrigerantes",
+  "unit_price": 5.0,
+  "image": "h2oh-limoneto-500-ml"
+ },
+ {
   "id": "orange-2-l",
   "name": "Orange",
   "size": "2 l",
@@ -1264,6 +1356,14 @@
   "category": "refrigerantes",
   "unit_price": 10.0,
   "image": "pepsi-black-2-l"
+ },
+ {
+  "id": "pepsi-tradicional-1-l",
+  "name": "Pepsi Tradicional",
+  "size": "1 l",
+  "category": "refrigerantes",
+  "unit_price": 6.0,
+  "image": "pepsi-tradicional-1-l"
  },
  {
   "id": "pepsi-tradicional-2-l",
@@ -1441,6 +1541,14 @@
   "update": true
  },
  {
+  "id": "espumante-chandon-brut-750-ml",
+  "name": "Espumante Chandon Brut",
+  "size": "750 ml",
+  "category": "vinhos",
+  "unit_price": 159.9,
+  "image": "espumante-chandon-brut-750-ml"
+ },
+ {
   "id": "vinho-galiotto-suave-tinto-750-ml",
   "name": "Vinho Galiotto Suave Tinto",
   "size": "750 ml",
@@ -1488,6 +1596,22 @@
   "unit_price": 19,
   "image": "malboro-tropical",
   "update": true
+ },
+ {
+  "id": "pringles-churrasco-109-g",
+  "name": "Pringles Churrasco",
+  "size": "109 g",
+  "category": "petiscos",
+  "unit_price": 12.0,
+  "image": "pringles-churrasco-109-g"
+ },
+ {
+  "id": "pringles-costela-na-brasa-100-g",
+  "name": "Pringles Costela na Brasa",
+  "size": "100 g",
+  "category": "petiscos",
+  "unit_price": 12.0,
+  "image": "pringles-costela-na-brasa-100-g"
  },
  {
   "id": "pringles-creme-e-cebola-104-g",
@@ -1544,6 +1668,14 @@
   "category": "petiscos",
   "unit_price": 8.0,
   "image": "leite-condensado-piracanjuba-395-g"
+ },
+ {
+  "id": "pringles-picanha-no-alho-100-g",
+  "name": "Pringles Picanha no Alho",
+  "size": "100 g",
+  "category": "petiscos",
+  "unit_price": 12.0,
+  "image": "pringles-picanha-no-alho-100-g"
  },
  {
   "id": "salgadinho-torcida-bacon-35-g",
